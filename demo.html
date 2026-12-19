@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; base-uri 'none'; form-action 'none'; style-src 'sha256-GCtKMopNoCnSr5LoZ7WDE/edpKoviPsiZ5DpjPZvaS4='; script-src 'sha256-pAKT+xUC3kgqk7b6J0oXC0W0SCGXZYM3FwXp+Mea/Q0='">
+<meta name="color-scheme" content="light dark">
+<title>Twinspot · Rattle Diff</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%22-11%20-48%20252%20252%22%20fill%3D%22none%22%20stroke%3D%22%23162f30%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%20%3Crect%20x%3D%22-10%22%20y%3D%22-47%22%20width%3D%22250%22%20height%3D%22250%22%20rx%3D%2260%22%20stroke%3D%22none%22%20fill%3D%22%23bde8da%22/%3E%20%3Cpath%20d%3D%22M190%2052c-11-4-14-17-6-23l9-5q20-5%2023%2014-2%2018-26%2014%22%20fill%3D%22%23fada76%22/%3E%20%3Cpath%20d%3D%22m199%2026%205%2022m-15-21%206%2023%22/%3E%20%3Cpath%20d%3D%22M177%2045h-64c-39%200-40%2068%205%2068h40c27%200%2030-26%2010-26H64%22%20stroke-width%3D%2239%22/%3E%20%3Cpath%20d%3D%22M177%2045h-64c-39%200-40%2068%205%2068h40c27%200%2030-26%2010-26H64%22%20stroke%3D%22%2355c5ae%22%20stroke-width%3D%2231%22/%3E%20%3Cpath%20d%3D%22M106%2051h69m-68-13h68M83%2083h81m-81%2011h81%22%20stroke-width%3D%226.5%22%20stroke-dasharray%3D%221%2016%22/%3E%20%3Cpath%20d%3D%22M54%2068c14-5%2030-2%2044%207v23c-15%209-33%2013-47%207L30%2094V78z%22%20fill%3D%22%2355c5ae%22/%3E%20%3Cpath%20d%3D%22M31%2086H15l-8-6m8%206-8%206%22%20stroke%3D%22%23c13942%22%20stroke-width%3D%224%22/%3E%20%3Cg%20fill%3D%22%23fef3cb%22%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2273%22%20r%3D%2210%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%22100%22%20r%3D%2210%22/%3E%3C/g%3E%20%3Cpath%20d%3D%22M59%2070v5m0%2022v5%22%20stroke-width%3D%226%22/%3E%20%3Cpath%20d%3D%22M88%2083h11m-11%2011h11%22%20stroke%3D%22%2355c5ae%22%20stroke-width%3D%227%22/%3E%20%3Cpath%20d%3D%22M43%2082h1m-1%208h1m36-4h2m-3-65v15m-8-7h16m-47%203h15M195%20121h15m-8-7v14m-9-41h14%22/%3E%20%3C/svg%3E%20">
+<style>:root{
+  --canvas:#f5f6f4;--paper:#fff;--text:#192a28;--quiet:#586761;--line:#d9dfdb;
+  --soft:#eff2ef;--focus:#227664;--selected:#e9f8f1;--strong:#10594b;
+  --high:#ab312c;--review:#8a5608;--note:#365f98;
+  --old:#fff3f1;--old-label:#973e35;--new:#ecfaf3;--new-label:#14644c;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color-scheme:light
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--text)}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:none;border:none;padding:0}
+button:disabled{opacity:.4;cursor:default}
+button:not(:disabled):hover{background:var(--soft)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,h3,p,pre{margin:0}
+h1{font-size:clamp(26px,3vw,34px);letter-spacing:-1.2px;line-height:1.15;font-weight:670}
+h2{font-size:21px;line-height:1.22;letter-spacing:-.45px}
+h3{font-size:16px}
+svg{flex-shrink:0;display:block}
+code,pre{font-family:var(--mono);font-variant-ligatures:none}
+pre,code,.summary,.item-text,.file,.subject,.snippet,.location{overflow-wrap:anywhere;min-width:0}
+pre{white-space:pre-wrap;font-size:13px;line-height:1.65}
+.wrap{max-width:1376px;padding:0 clamp(18px,4.6vw,64px);margin:0 auto}
+header{background:#112e2a;color:#fff}
+.top,.brand,.tools,.tools button,.heading,.bar,.filters,.revisions,.search,.detail-top,.pager,.controls,.section-title,.code-label,.check-title,.inputs,.status,.marker,footer,.chip{display:flex;align-items:center}
+.top,.heading,.bar,.detail-top,.section-title,.code-label,.check-title{justify-content:space-between}
+.top{min-height:64px;gap:10px}
+.brand{font-size:18px;font-weight:650;letter-spacing:-.45px;gap:10px}
+.tools{gap:8px}
+.tools button,.copy,.reset{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:7px;min-height:34px;font-weight:520;font-size:13px;padding:7px 12px;gap:6px}
+.tools button{border-color:#45615a}
+.tools button:not(:disabled):hover{background:#254940}
+.tools button:focus-visible,.lab input:focus-visible{outline-color:#a0f7c9}
+.tools svg,.search svg,.copy svg{stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.heading{margin:29px 0 23px;gap:14px;align-items:flex-end;flex-wrap:wrap}
+#stats{font-size:14px;color:var(--quiet)}
+.revisions{gap:9px;color:var(--quiet);margin-top:9px;font-size:13px;flex-wrap:wrap}
+.revisions code{color:var(--text);padding:3px 7px;background:var(--soft);border:1px solid var(--line);border-radius:5px}
+.bar{gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.filters{gap:4px;flex-wrap:wrap}
+.filters button{display:flex;align-items:center;gap:7px;font-size:13px;line-height:1.2;font-weight:560;border-radius:7px;padding:10px 12px;border:1px solid transparent}
+.filters button[aria-pressed="true"]{background:var(--text);color:var(--paper)}
+.filters button[aria-pressed="true"] .marker{color:inherit}
+.count{font:12px var(--mono);opacity:.88}
+.marker{gap:6px;font-size:13px;font-weight:620}
+.marker.high{color:var(--high)}.marker.review{color:var(--review)}.marker.note{color:var(--note)}
+.search{gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:1px 10px;color:var(--quiet)}
+.search input{height:35px;min-width:0;width:208px;border:0;background:none;font-size:14px;color:var(--text)}
+.search input::placeholder{color:var(--quiet);opacity:1}
+#browser{display:grid;grid-template-columns:minmax(250px,27%) minmax(0,1fr);gap:18px;align-items:start}
+#mobile,#print-view{display:none}
+#list,article,#empty{background:var(--paper);border-radius:11px;border:1px solid var(--line);box-shadow:0 2px 3px #10241a03;min-width:0}
+#list{display:flex;flex-direction:column}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;text-align:left;gap:10px;padding:15px 15px 14px;width:100%;border-bottom:1px solid var(--line)}
+.item .marker{margin-top:2px}
+.item:first-child{border-radius:10px 10px 0 0}
+.item:last-child{border-bottom:none;border-radius:0 0 10px 10px}
+.item:only-child{border-radius:10px}
+.item[aria-current="true"]{background:var(--selected);box-shadow:inset 3px 0 var(--focus)}
+.item code,.item .subject,.item .file{display:block}
+.item code{font-size:14px;font-weight:650}
+.item .subject{font-size:13px;margin-top:2px}
+.file{color:var(--quiet);font:11.5px/1.4 var(--mono);margin-top:6px}
+.item:focus-visible{position:relative;z-index:1}
+article{padding:clamp(15px,2.25vw,29px)}
+.detail-top{gap:8px;flex-wrap:wrap}
+.badges{display:flex;gap:9px;align-items:center;min-width:0;flex-wrap:wrap}
+.badges code{font:12px var(--mono);color:var(--quiet)}
+.pager{gap:8px;font-size:12px;color:var(--quiet);font-variant-numeric:tabular-nums}
+.pager button{width:29px;height:28px;border:1px solid var(--line);border-radius:6px;font-size:18px;line-height:1}
+.summary{margin:14px 0 17px}
+.summary p{font-size:14px;color:var(--quiet);margin-top:6px}
+.summary .name{font:650 18px/1.35 var(--mono);letter-spacing:-.35px;margin-right:12px;padding-right:12px;border-right:1px solid var(--line)}
+.snippets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.snippet{border-radius:8px}
+.snippet.old{background:var(--old);--accent:var(--old-label)}
+.snippet.new{background:var(--new);--accent:var(--new-label)}
+.code-label{gap:6px;flex-wrap:wrap;padding:11px 13px 9px;color:var(--accent);font-size:12px;font-weight:650;border-bottom:1px solid color-mix(in srgb,var(--accent) 14%,transparent)}
+.location{font:11.5px var(--mono)}
+.snippet pre{padding:12px 13px 14px;font-size:clamp(12px,.95vw,14px)}
+.snippet .missing{font:13px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--accent)}
+.lab{background:#102f2b;color:#f2faf7;margin-top:18px;border-radius:9px;padding:19px 21px 17px}
+.check-title{gap:12px;flex-wrap:wrap;margin-bottom:17px}
+.inputs{gap:5px;flex-wrap:wrap;min-width:0}
+.chip{padding:3px 7px;background:#284740;color:#e1f9ef;font:12px/1.4 var(--mono);border-radius:5px}
+.controls{display:grid;grid-template-columns:54px 1fr 84px 89px;gap:11px;margin-bottom:16px;font-size:13px}
+.limits{text-align:right;color:#c3dad4;font-size:12px}
+.controls input[type=range]{margin:0 -7px;width:calc(100% + 14px);min-width:70px;height:28px;cursor:ew-resize;accent-color:#99f4c5}
+.controls input[type=number]{width:75px;justify-self:end;font:14px var(--mono);padding:6px 5px;background:#25433f;color:#fff;border:1px solid #63877e;border-radius:5px;text-align:center}
+.controls input[aria-invalid=true]{border-color:#ffb9ac}
+.status{display:grid;grid-template-columns:54px 1fr 84px 89px;gap:11px;margin-top:11px;font-size:13px}
+.status.simple{grid-template-columns:54px 1fr}
+.status .values{font-size:12px;text-align:right;color:#c3dad4;font-variant-numeric:tabular-nums}
+.status .verdict{font-size:13px;font-weight:620;text-align:right}
+.yes{color:#9ff7c9}.no{color:#ffbead}
+.band{width:100%;height:17px;display:block}
+.band .empty{fill:#375852}.band .full{fill:#87dcbb}.band .cursor{stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+.caveat{font-size:12px;color:#c3dad4;margin-top:15px}
+.caveat+.caveat{margin-top:3px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.actions .feedback{font-size:13px;color:var(--quiet)}
+.actions textarea{width:100%;font:13px/1.45 var(--mono);min-height:118px}
+#empty{padding:50px 20px;text-align:center}
+#empty p{margin:8px 0 14px;color:var(--quiet)}
+.reset{margin:auto}
+footer{gap:9px;color:var(--quiet);border-top:1px solid var(--line);margin:30px 0 0;padding:17px 0 27px;font-size:12px;flex-wrap:wrap}
+footer span{font-weight:650}
+.visually-hidden,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{display:block;padding:12px;background:var(--paper);color:var(--text)}
+@media(prefers-color-scheme:dark){
+  :root{color-scheme:dark;--canvas:#101816;--paper:#182320;--text:#f0f4f2;--quiet:#b1c1bc;--line:#364844;--soft:#253733;--focus:#77d6ad;--selected:#1d4035;--strong:#8deec1;--high:#ffae9f;--review:#ffce7d;--note:#accaef;--old:#382728;--old-label:#ffc5ba;--new:#19372e;--new-label:#9ef0c7}
+  .lab{border:1px solid #376457}
+}
+@media(max-width:1050px){
+  .wrap{padding-inline:24px}
+  .snippets{grid-template-columns:1fr}
+  .lab{padding:16px}
+}
+@media(max-width:780px){
+  .wrap{padding-inline:17px}
+  #browser{grid-template-columns:minmax(0,1fr);gap:12px}
+  #list{display:none}
+  #mobile{display:block;width:100%;height:44px;font-size:16px;background:var(--paper);border:1px solid var(--line);padding:0 9px;border-radius:7px}
+  .heading{margin:23px 0 17px;gap:9px}
+  .filters{justify-content:space-between;width:100%;gap:1px}
+  .filters button{padding:10px 8px}
+  .search,.search input{width:100%}
+  .search input{font-size:16px}
+  .bar{gap:8px;margin-bottom:12px}
+  .top{min-height:58px}
+  .summary .name{display:block;margin-bottom:4px;padding:0;border:0}
+  .status,.controls{grid-template-columns:45px 1fr 76px;gap:6px}
+  .status .values,.limits{display:none}
+  .controls input[type=number]{font-size:16px;width:64px}
+  .pager button,.tools button,.copy{min-height:38px}
+  .pager button{width:36px}
+}
+@media(max-width:500px){
+  .filters .marker,.extra{display:none}
+  .brand{font-size:16px;gap:7px}
+  .tools button{padding:6px 8px;font-size:12px}
+  .tools{gap:5px}
+  .lab{padding:13px}
+  .controls{gap:8px}
+  .snippet pre{font-size:12px}
+}
+@media(max-width:365px){
+  .wrap{padding-inline:10px}
+  .filters button{font-size:12px;gap:4px;padding:10px 5px}
+  .tools svg{display:none}
+  article{padding:12px}
+}
+@media print{
+  :root{color-scheme:light;--canvas:#fff;--paper:#fff;--text:#111;--quiet:#333;--line:#bbb}
+  #browser,.bar,header,#empty,.pager,.actions{display:none!important}
+  #print-view{display:block}
+  .wrap{padding:0;max-width:none}
+  article{break-inside:avoid;box-shadow:none;margin:12px 0}
+  .lab,.snippet{print-color-adjust:exact}
+  .marker.high,.marker.review,.marker.note{color:#111}
+  .snippets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .snippet pre{color:var(--accent)}
+}
+</style>
+</head>
+<body>
+<noscript><pre>Twinspot   before → after
+6 changes   3 high   1 review   2 notes
+
+[HIGH] Return condition changed · clamp  (src/lib.rt:5)
+  The revised clauses allow a return value the earlier clauses excluded.
+  - ensures mapping &#123;
+  -     (x &lt; lo → result ≡ lo) ×
+  -     (hi &lt; x → result ≡ hi) ×
+  -     (lo ≤ x × x ≤ hi → result ≡ x)
+  - }
+  + ensures mapping &#123; lo ≤ result × result ≤ hi }
+  Example: x=128, lo=0, hi=255 → result=0 satisfies only the new conditions.
+
+[HIGH] Caller condition changed · lift  (src/lib.rt:12)
+  An input accepted by the earlier caller conditions now fails a requirement.
+  - requires &#123; x &lt; 255 }
+  + requires &#123; x &lt; 240 }
+  Example: x=254 satisfies only the previous input conditions.
+
+[HIGH] Proof checks disabled · :palette  (BUILD.bazel:6)
+  False skips proofs for this target and dependencies in this build.
+  - proved = True
+  + proved = False
+
+[REVIEW] Specification source changed · Lib  (specs/Lib.antt:3)
+  Review the changed AnTT file. An unchanged clause may refer to a changed definition.
+  - abbrev pub midpoint : ℕ
+  - midpoint = 128
+  + abbrev pub midpoint : ℕ
+  + midpoint = 127
+
+[NOTE] Totality mark added · invert  (src/lib.rt:24)
+  Check termination and panic behavior, including any crate defaults.
+  + #[total]
+
+[NOTE] Return condition added · invert  (src/lib.rt:26)
+  Check which outputs callers can rely on when the function returns.
+  + ensures &#123; result + x ≡ 255 }
+
+Changed files inspected: 3. Source comparison only. No program or proof was run.
+</pre></noscript>
+<div id="app" hidden>
+  <a class="skip" href="#detail">Skip to selected change</a>
+  <header>
+    <div class="wrap top">
+      <div class="brand">
+        <svg aria-hidden="true" width="34" height="34" xmlns="http://www.w3.org/2000/svg" viewBox="-11 -48 252 252" fill="none" stroke="#162f30" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="-10" y="-47" width="250" height="250" rx="60" stroke="none" fill="#bde8da"/>
+  <path d="M190 52c-11-4-14-17-6-23l9-5q20-5 23 14-2 18-26 14" fill="#fada76"/>
+  <path d="m199 26 5 22m-15-21 6 23"/>
+  <path d="M177 45h-64c-39 0-40 68 5 68h40c27 0 30-26 10-26H64" stroke-width="39"/>
+  <path d="M177 45h-64c-39 0-40 68 5 68h40c27 0 30-26 10-26H64" stroke="#55c5ae" stroke-width="31"/>
+  <path d="M106 51h69m-68-13h68M83 83h81m-81 11h81" stroke-width="6.5" stroke-dasharray="1 16"/>
+  <path d="M54 68c14-5 30-2 44 7v23c-15 9-33 13-47 7L30 94V78z" fill="#55c5ae"/>
+  <path d="M31 86H15l-8-6m8 6-8 6" stroke="#c13942" stroke-width="4"/>
+  <g fill="#fef3cb"><circle cx="62" cy="73" r="10"/><circle cx="62" cy="100" r="10"/></g>
+  <path d="M59 70v5m0 22v5" stroke-width="6"/>
+  <path d="M88 83h11m-11 11h11" stroke="#55c5ae" stroke-width="7"/>
+  <path d="M43 82h1m-1 8h1m36-4h2m-3-65v15m-8-7h16m-47 3h15M195 121h15m-8-7v14m-9-41h14"/>
+</svg>
+        Twinspot
+      </div>
+      <div class="tools">
+        <button id="download" type="button">
+          <svg width="16" height="16" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
+          <span><span class="extra">Save </span>JSON</span>
+        </button>
+        <button id="print" type="button">
+          <svg width="16" height="16" aria-hidden="true" viewBox="0 0 20 20"><path d="M5 7V3h10v4M5 14H2V7h16v7h-3M5 11h10v6H5z"/></svg>
+          Print<span class="extra">all</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <div>
+        <h1>Contract review</h1>
+        <div class="revisions" id="revisions"></div>
+      </div>
+      <div id="stats"></div>
+    </div>
+    <div class="bar">
+      <div class="filters" id="filters" role="group" aria-label="Filter changes by priority"></div>
+      <label class="search">
+        <svg width="17" height="17" aria-hidden="true" viewBox="0 0 20 20"><circle cx="8" cy="8" r="5.4"/><path d="m12 12 5 5"/></svg>
+        <input type="search" id="search" placeholder="Find a function or file" aria-label="Search changes" maxlength="140">
+      </label>
+    </div>
+    <div id="status" class="visually-hidden" role="status"></div>
+    <div id="browser">
+      <nav aria-label="Changes" id="list"></nav>
+      <select id="mobile" aria-label="Selected change"></select>
+      <article id="detail" tabindex="-1" aria-label="Selected change"></article>
+    </div>
+    <div id="empty" hidden></div>
+    <section id="print-view" aria-label="All changes"></section>
+    <footer><span>Twinspot</span>Source comparison only. No program or proof was run.</footer>
+  </main>
+</div>
+<script type="application/json" id="data">{"schema_version":1,"analysis":{"mode":"source_comparison","example_model":"bounded_u8","program_executed":false,"proof_checked":false},"summary":{"high":3,"review":1,"note":2,"changes":6,"examples":2},"base":"before","head":"after","scanned":3,"findings":[{"severity":"high","kind":"ensures","change":"changed","scope":"clamp","label":"mapping","title":"Return condition changed","detail":"The revised clauses allow a return value the earlier clauses excluded.","before":{"path":"src/lib.rt","line":5,"text":"ensures mapping {\n    (x \u003c lo \u2192 result \u2261 lo) \u00d7\n    (hi \u003c x \u2192 result \u2261 hi) \u00d7\n    (lo \u2264 x \u00d7 x \u2264 hi \u2192 result \u2261 x)\n}"},"after":{"path":"src/lib.rt","line":5,"text":"ensures mapping { lo \u2264 result \u00d7 result \u2264 hi }"},"example":{"kind":"new_output","inputs":{"x":128,"lo":0,"hi":255},"result":0,"before":"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","after":"1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"}},{"severity":"high","kind":"requires","change":"changed","scope":"lift","label":"","title":"Caller condition changed","detail":"An input accepted by the earlier caller conditions now fails a requirement.","before":{"path":"src/lib.rt","line":16,"text":"requires { x \u003c 255 }"},"after":{"path":"src/lib.rt","line":12,"text":"requires { x \u003c 240 }"},"example":{"kind":"excluded_input","inputs":{"x":254},"result":null,"before":null,"after":null}},{"severity":"high","kind":"proved","change":"changed","scope":":palette","label":"","title":"Proof checks disabled","detail":"False skips proofs for this target and dependencies in this build.","before":{"path":"BUILD.bazel","line":6,"text":"proved = True"},"after":{"path":"BUILD.bazel","line":6,"text":"proved = False"},"example":null},{"severity":"review","kind":"specification","change":"changed","scope":"Lib","label":"","title":"Specification source changed","detail":"Review the changed AnTT file. An unchanged clause may refer to a changed definition.","before":{"path":"specs/Lib.antt","line":3,"text":"abbrev pub midpoint : \u2115\nmidpoint = 128"},"after":{"path":"specs/Lib.antt","line":3,"text":"abbrev pub midpoint : \u2115\nmidpoint = 127"},"example":null},{"severity":"note","kind":"total","change":"added","scope":"invert","label":"","title":"Totality mark added","detail":"Check termination and panic behavior, including any crate defaults.","before":null,"after":{"path":"src/lib.rt","line":24,"text":"#[total]"},"example":null},{"severity":"note","kind":"ensures","change":"added","scope":"invert","label":"","title":"Return condition added","detail":"Check which outputs callers can rely on when the function returns.","before":null,"after":{"path":"src/lib.rt","line":26,"text":"ensures { result + x \u2261 255 }"},"example":null}]}</script>
+<script>"use strict";
+(() => {
+  const $ = id => document.getElementById(id);
+  const data = JSON.parse($("data").textContent);
+  const rows = data.findings;
+  const priorities = {high: "High", review: "Review", note: "Note"};
+  let level = "all";
+  let visible = [];
+  let selected = null;
+
+  function node(tag, style = "", text) {
+    const el = document.createElement(tag);
+    if (style) el.className = style;
+    if (text !== undefined) {
+      el.textContent = String(text).replace(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u200e\u200f\u2028-\u202e\u2066-\u2069]/g,
+        x => "\\u" + x.charCodeAt(0).toString(16).padStart(4, "0"));
+    }
+    return el;
+  }
+  function button(style, text, fn) {
+    const el = node("button", style, text);
+    el.type = "button";
+    el.addEventListener("click", fn);
+    return el;
+  }
+  function svg(tag, attrs) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+    return el;
+  }
+  function marker(priority, showLabel = false) {
+    const mark = node("span", "marker " + priority);
+    const icon = svg("svg", {width: 15, height: 15, viewBox: "0 0 16 16", "aria-hidden": true});
+    const shape = {
+      high: "M8 1 16 15H0ZM7.3 5.8v4.5h1.4V5.8ZM7.2 11.5V13h1.6v-1.5Z",
+      review: "M8 0 16 8 8 16 0 8ZM8 3 3 8l5 5 5-5Z",
+      note: "M8 1a7 7 0 1 0 .001 0ZM7.3 7v5h1.4V7ZM7.2 4v1.5h1.6V4Z"
+    };
+    icon.append(svg("path", {d: shape[priority], fill: "currentColor", "fill-rule": "evenodd"}));
+    mark.append(icon);
+    if (showLabel) mark.append(priorities[priority]);
+    return mark;
+  }
+  function count(n, singular) {
+    return n + " " + singular + (n === 1 ? "" : "s");
+  }
+  function location(loc) {
+    return loc.path + ":" + loc.line;
+  }
+  function displayRef(ref) {
+    return /^[a-f0-9]{40,64}$/.test(ref) ? ref.slice(0, 10) : ref;
+  }
+  function snippet(loc, old) {
+    const section = node("section", "snippet " + (old ? "old" : "new"));
+    const label = node("div", "code-label");
+    label.append(node("span", "", old ? "−  Before" : "+  After"));
+    if (loc) label.append(node("span", "location", location(loc)));
+    section.append(label, node("pre", loc ? "" : "missing",
+      loc ? loc.text : old ? "No matching declaration before" : "No matching declaration after"));
+    return section;
+  }
+
+  // Each bit is computed locally by the CLI for the displayed input tuple.
+  function band(bits) {
+    const chart = svg("svg", {class: "band", "aria-hidden": true, viewBox: "0 0 256 16", preserveAspectRatio: "none"});
+    chart.append(svg("rect", {class: "empty", y: 4, width: 256, height: 8, rx: 1}));
+    for (const match of bits.matchAll(/1+/g)) {
+      chart.append(svg("rect", {class: "full", x: match.index, width: match[0].length, y: 2, height: 12}));
+    }
+    const cursor = svg("line", {class: "cursor", y1: 0, y2: 16});
+    chart.append(cursor);
+    return {chart, cursor};
+  }
+  function examplePanel(example) {
+    const panel = node("section", "lab");
+    const caption = node("div", "check-title");
+    const isOutput = example.kind === "new_output";
+    const inputs = node("div", "inputs");
+    for (const [name, value] of Object.entries(example.inputs)) {
+      inputs.append(node("code", "chip", name + " = " + value));
+    }
+    caption.append(node("h3", "", isOutput ? "Test a return value" : "Excluded input"), inputs);
+    panel.append(caption);
+    const controls = node("div", "controls");
+    const range = node("input");
+    const number = node("input");
+    if (isOutput) {
+      range.type = "range";
+      number.type = "number";
+      for (const input of [range, number]) {
+        input.min = "0";
+        input.max = "255";
+        input.step = "1";
+        input.value = String(example.result);
+        input.setAttribute("aria-label", "Result from 0 to 255");
+      }
+      controls.append(node("span", "", "Result"), range, node("span", "limits", "0 – 255"), number);
+      panel.append(controls);
+    }
+    const statements = [];
+    const summary = node("span", "visually-hidden");
+    summary.setAttribute("aria-live", "polite");
+    for (const key of ["before", "after"]) {
+      const line = node("div", "status" + (isOutput ? "" : " simple"));
+      const verdict = node("span", "verdict");
+      line.append(node("span", "", key === "before" ? "Before" : "After"));
+      if (isOutput) {
+        const bits = example[key];
+        const {chart, cursor} = band(bits);
+        line.append(chart, node("span", "values", count(bits.replaceAll("0", "").length, "value")));
+        statements.push({bits, cursor, verdict});
+      }
+      line.append(verdict);
+      panel.append(line);
+      setVerdict(verdict, key === "before");
+    }
+    function setVerdict(el, yes) {
+      el.className = "verdict " + (yes ? "yes" : "no");
+      el.textContent = yes ? "Allowed" : "Excluded";
+    }
+    function update(val) {
+      range.value = val;
+      if (number.valueAsNumber !== val) number.value = val;
+      number.setAttribute("aria-invalid", "false");
+      for (const {bits, cursor, verdict} of statements) {
+        cursor.setAttribute("x1", val + .5);
+        cursor.setAttribute("x2", val + .5);
+        setVerdict(verdict, bits[val] === "1");
+      }
+      summary.textContent = "Result " + val + ". Before: " + statements[0].verdict.textContent +
+        ". After: " + statements[1].verdict.textContent + ".";
+    }
+    if (isOutput) {
+      range.addEventListener("input", () => update(range.valueAsNumber));
+      number.addEventListener("input", () => {
+        if (number.validity.valid && Number.isInteger(number.valueAsNumber)) update(number.valueAsNumber);
+        else number.setAttribute("aria-invalid", "true");
+      });
+      number.addEventListener("blur", () => update(range.valueAsNumber));
+      update(example.result);
+      panel.append(summary);
+    }
+    panel.append(node("p", "caveat", isOutput
+      ? "Green marks permitted results from 0 to 255 for these inputs. The white line is your selection."
+      : "This input meets the previous requirements and fails the revised ones."));
+    panel.append(node("p", "caveat", "This model compares the written conditions. It does not run the program or check a proof."));
+    return panel;
+  }
+
+  function noteText(row) {
+    const text = [row.title + " · " + row.scope, row.detail];
+    for (const [key, prefix] of [["before", "Before"], ["after", "After"]]) {
+      const loc = row[key];
+      if (loc) text.push(prefix + " (" + location(loc) + "):\n" + loc.text);
+    }
+    if (row.example) {
+      const inputs = Object.entries(row.example.inputs).map(([k, v]) => k + "=" + v).join(", ");
+      text.push("Example: " + (inputs || "no arguments") +
+        (row.example.result === null ? " is now excluded." : " → result=" + row.example.result + " is newly allowed."));
+    }
+    return text.join("\n\n") + "\n\nSource comparison only. No program or proof was run.";
+  }
+
+  function renderRow(row, article, printing = false) {
+    const top = node("div", "detail-top");
+    const badges = node("div", "badges");
+    badges.append(marker(row.severity, true), node("code", "", [row.kind, row.label].filter(Boolean).join(" ")));
+    top.append(badges);
+    if (!printing) {
+      const pager = node("div", "pager");
+      const pos = visible.indexOf(selected);
+      const prev = button("", "‹", () => choose(visible[pos - 1], "Previous change"));
+      const next = button("", "›", () => choose(visible[pos + 1], "Next change"));
+      prev.disabled = pos === 0;
+      next.disabled = pos === visible.length - 1;
+      prev.setAttribute("aria-label", "Previous change");
+      next.setAttribute("aria-label", "Next change");
+      pager.append(node("span", "", (pos + 1) + " of " + visible.length), prev, next);
+      top.append(pager);
+    }
+    const summary = node("div", "summary");
+    const head = node("h2");
+    head.append(node("code", "name", row.scope), node("span", "", row.title));
+    summary.append(head, node("p", "", row.detail));
+    const snippets = node("div", "snippets");
+    snippets.append(snippet(row.before, true), snippet(row.after, false));
+    article.replaceChildren(top, summary, snippets);
+    if (row.example) article.append(examplePanel(row.example));
+    if (printing) return;
+    const actions = node("div", "actions");
+    const feedback = node("span", "feedback");
+    feedback.setAttribute("role", "status");
+    const copy = button("copy", "Copy review note", async () => {
+      const text = noteText(row);
+      const manual = actions.querySelector("textarea");
+      if (manual) manual.remove();
+      try {
+        await navigator.clipboard.writeText(text);
+        feedback.textContent = "Copied";
+      } catch {
+        const input = node("textarea");
+        input.readOnly = true;
+        input.value = text;
+        input.setAttribute("aria-label", "Review note to copy");
+        actions.append(input);
+        input.focus();
+        input.select();
+        feedback.textContent = "Copy the selected text.";
+      }
+    });
+    actions.append(copy, feedback);
+    article.append(actions);
+  }
+
+  function choose(index, focus) {
+    if (!visible.includes(index)) return;
+    selected = index;
+    const old = $("list").querySelector("[aria-current]");
+    if (old) old.removeAttribute("aria-current");
+    const item = $("item-" + index);
+    item.setAttribute("aria-current", "true");
+    $("mobile").value = index;
+    renderRow(rows[index], $("detail"));
+    $("status").textContent = rows[index].scope + " " + rows[index].title + ". " + count(visible.length, "change") + ".";
+    if (focus) {
+      const pager = Array.from(document.querySelectorAll(".pager button"));
+      const target = pager.find(p => p.getAttribute("aria-label") === focus && !p.disabled)
+                  || pager.find(p => !p.disabled);
+      if (target) target.focus({preventScroll: true});
+    }
+    try { history.replaceState(null, "", "#change-" + (index + 1)); } catch { /* Restricted file viewer. */ }
+  }
+
+  function filter() {
+    const query = $("search").value.toLowerCase().trim();
+    visible = [];
+    for (const [index, row] of rows.entries()) {
+      if (level !== "all" && row.severity !== level) continue;
+      const text = [row.title, row.scope, row.kind, row.label, row.before?.path, row.after?.path,
+                    row.before?.text, row.after?.text].join(" ").toLowerCase();
+      if (text.includes(query)) visible.push(index);
+    }
+    for (const el of $("filters").children) el.setAttribute("aria-pressed", String(el.dataset.level === level));
+    $("list").replaceChildren();
+    $("mobile").replaceChildren();
+    $("empty").hidden = visible.length > 0;
+    $("browser").hidden = visible.length === 0;
+    if (!visible.length) {
+      $("status").textContent = "No changes in view.";
+      $("empty").replaceChildren(node("h2", "", rows.length ? "No matching changes" : "No tracked changes"),
+        node("p", "", rows.length ? "Try a different search or priority." : "Changes in function bodies alone are outside this review."));
+      if (rows.length) $("empty").append(button("reset", "Clear filters", () => {
+        $("search").value = "";
+        level = "all";
+        filter();
+        $("search").focus();
+      }));
+      return;
+    }
+    for (const index of visible) {
+      const row = rows[index];
+      const item = button("item", "", () => choose(index));
+      item.id = "item-" + index;
+      const label = node("span", "item-text");
+      label.append(node("code", "", row.scope), node("span", "subject", row.title),
+                   node("span", "file", location(row.after || row.before)));
+      item.append(marker(row.severity), node("span", "visually-hidden", priorities[row.severity]), label);
+      $("list").append(item);
+      const option = node("option", "", priorities[row.severity] + " · " + row.scope + " · " + row.title);
+      option.value = index;
+      $("mobile").append(option);
+    }
+    choose(visible.includes(selected) ? selected : visible[0]);
+  }
+
+  $("revisions").append(node("code", "", displayRef(data.base)), node("span", "", "→"), node("code", "", displayRef(data.head)));
+  $("stats").textContent = count(data.scanned, "changed file") + " inspected · " + count(data.summary.examples, "example");
+  for (const [key, label] of [["all", "All"], ["high", "High"], ["review", "Review"], ["note", "Notes"]]) {
+    const choice = button("", "", () => { level = key; filter(); });
+    choice.dataset.level = key;
+    if (key !== "all") choice.append(marker(key));
+    choice.append(label, node("span", "count", key === "all" ? rows.length : data.summary[key]));
+    $("filters").append(choice);
+  }
+  $("search").addEventListener("input", filter);
+  $("mobile").addEventListener("change", e => choose(Number(e.target.value)));
+  $("download").addEventListener("click", () => {
+    const link = node("a");
+    link.download = "rattle-diff.json";
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: "application/json"}));
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+  });
+  $("print").addEventListener("click", () => window.print());
+  window.addEventListener("beforeprint", () => {
+    const view = $("print-view");
+    view.replaceChildren();
+    if (!rows.length) view.append(node("h2", "", "No tracked changes"));
+    for (const row of rows) {
+      const article = node("article");
+      renderRow(row, article, true);
+      view.append(article);
+    }
+  });
+  window.addEventListener("afterprint", () => $("print-view").replaceChildren());
+  selected = Number(locationHash()) - 1;
+  function locationHash() { return window.location.hash.match(/^#change-(\d+)$/)?.[1]; }
+  filter();
+  $("app").hidden = false;
+})();
+</script>
+</body>
+</html>

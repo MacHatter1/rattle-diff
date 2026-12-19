@@ -1,0 +1,4 @@
+from Prim.Native.Nat use ℕ
+
+abbrev pub midpoint : ℕ
+midpoint = 127

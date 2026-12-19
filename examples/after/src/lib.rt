@@ -1,0 +1,29 @@
+// Deliberate regression. This implementation discards the input channel.
+#[total]
+pub fn clamp(x: u8, lo: u8, hi: u8) -> u8
+    requires { lo ≤ hi }
+    ensures mapping { lo ≤ result × result ≤ hi }
+{
+    lo
+}
+
+#[total]
+pub fn lift(x: u8) -> u8
+    requires { x < 240 }
+    ensures { result ≡ x + 1 }
+{
+    x + 1
+}
+
+pub fn neutral() -> u8
+    ensures { result ≡ specs.midpoint }
+{
+    127
+}
+
+#[total]
+pub fn invert(x: u8) -> u8
+    ensures { result + x ≡ 255 }
+{
+    255 - x
+}

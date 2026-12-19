@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-11 -48 252 252" fill="none" stroke="#162f30" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="-10" y="-47" width="250" height="250" rx="60" stroke="none" fill="#bde8da"/>
+  <path d="M190 52c-11-4-14-17-6-23l9-5q20-5 23 14-2 18-26 14" fill="#fada76"/>
+  <path d="m199 26 5 22m-15-21 6 23"/>
+  <path d="M177 45h-64c-39 0-40 68 5 68h40c27 0 30-26 10-26H64" stroke-width="39"/>
+  <path d="M177 45h-64c-39 0-40 68 5 68h40c27 0 30-26 10-26H64" stroke="#55c5ae" stroke-width="31"/>
+  <path d="M106 51h69m-68-13h68M83 83h81m-81 11h81" stroke-width="6.5" stroke-dasharray="1 16"/>
+  <path d="M54 68c14-5 30-2 44 7v23c-15 9-33 13-47 7L30 94V78z" fill="#55c5ae"/>
+  <path d="M31 86H15l-8-6m8 6-8 6" stroke="#c13942" stroke-width="4"/>
+  <g fill="#fef3cb"><circle cx="62" cy="73" r="10"/><circle cx="62" cy="100" r="10"/></g>
+  <path d="M59 70v5m0 22v5" stroke-width="6"/>
+  <path d="M88 83h11m-11 11h11" stroke="#55c5ae" stroke-width="7"/>
+  <path d="M43 82h1m-1 8h1m36-4h2m-3-65v15m-8-7h16m-47 3h15M195 121h15m-8-7v14m-9-41h14"/>
+</svg>

@@ -1,0 +1,30 @@
+// Pixel channels, before Optimization 18.
+#[total]
+pub fn clamp(x: u8, lo: u8, hi: u8) -> u8
+    requires { lo ≤ hi }
+    ensures mapping {
+        (x < lo → result ≡ lo) ×
+        (hi < x → result ≡ hi) ×
+        (lo ≤ x × x ≤ hi → result ≡ x)
+    }
+{
+    if x < lo { lo } else if x > hi { hi } else { x }
+}
+
+#[total]
+pub fn lift(x: u8) -> u8
+    requires { x < 255 }
+    ensures { result ≡ x + 1 }
+{
+    x + 1
+}
+
+pub fn neutral() -> u8
+    ensures { result ≡ specs.midpoint }
+{
+    128
+}
+
+pub fn invert(x: u8) -> u8 {
+    255 - x
+}

@@ -1,0 +1,49 @@
+name: Twinspot for Rattle
+description: Review explicit Rattle contracts and trust changes between local commits.
+author: Rattle Diff contributors
+branding:
+  icon: git-pull-request
+  color: green
+inputs:
+  base:
+    description: Full commit ID of the earlier revision, available in the checkout.
+    required: true
+  head:
+    description: Full commit ID of the later revision, available in the checkout.
+    required: true
+  fail-on:
+    description: Exit with failure at this priority or higher (never, high, review, any).
+    required: false
+    default: never
+outputs:
+  changes:
+    description: Number of source changes found.
+    value: ${{ steps.diff.outputs.changes }}
+  high:
+    description: Number of high-priority changes.
+    value: ${{ steps.diff.outputs.high }}
+  review:
+    description: Number of review-priority changes.
+    value: ${{ steps.diff.outputs.review }}
+  note:
+    description: Number of notes.
+    value: ${{ steps.diff.outputs.note }}
+  examples:
+    description: Number of illustrative byte examples.
+    value: ${{ steps.diff.outputs.examples }}
+  html:
+    description: Absolute path of the interactive HTML report in the runner temp directory.
+    value: ${{ steps.diff.outputs.html }}
+  json:
+    description: Absolute path of the JSON report in the runner temp directory.
+    value: ${{ steps.diff.outputs.json }}
+runs:
+  using: composite
+  steps:
+    - id: diff
+      shell: bash
+      env:
+        RATTLE_DIFF_BASE: ${{ inputs.base }}
+        RATTLE_DIFF_HEAD: ${{ inputs.head }}
+        RATTLE_DIFF_FAIL_ON: ${{ inputs.fail-on }}
+      run: python3 -I -S -B "$GITHUB_ACTION_PATH/scripts/action.py"

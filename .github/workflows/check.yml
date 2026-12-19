@@ -1,0 +1,30 @@
+name: Check
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.10", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test syntax, comparison, reports and action runner
+        run: python3 -m unittest discover -s tests -v
+      - name: Regenerate the checked-in demo
+        run: |
+          python3 -m rattle_diff examples/before examples/after --html "$RUNNER_TEMP/demo.html"
+          cmp demo.html "$RUNNER_TEMP/demo.html"
+      - name: Check browser code
+        run: node --check rattle_diff/assets/report.js

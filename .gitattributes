@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.gif binary
+*.png binary
+*.jpg binary
+*.woff2 binary
+demo.html linguist-generated=true
