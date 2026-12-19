@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; base-uri 'none'; form-action 'none'; style-src 'sha256-GCtKMopNoCnSr5LoZ7WDE/edpKoviPsiZ5DpjPZvaS4='; script-src 'sha256-pAKT+xUC3kgqk7b6J0oXC0W0SCGXZYM3FwXp+Mea/Q0='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; base-uri 'none'; form-action 'none'; style-src 'sha256-P0MHRHr79jYZFtGh2KWKrwVriePcf0BC1AY67RnR+BE='; script-src 'sha256-pAKT+xUC3kgqk7b6J0oXC0W0SCGXZYM3FwXp+Mea/Q0='">
 <meta name="color-scheme" content="light dark">
 <title>Twinspot · Rattle Diff</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%22-11%20-48%20252%20252%22%20fill%3D%22none%22%20stroke%3D%22%23162f30%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%20%3Crect%20x%3D%22-10%22%20y%3D%22-47%22%20width%3D%22250%22%20height%3D%22250%22%20rx%3D%2260%22%20stroke%3D%22none%22%20fill%3D%22%23bde8da%22/%3E%20%3Cpath%20d%3D%22M190%2052c-11-4-14-17-6-23l9-5q20-5%2023%2014-2%2018-26%2014%22%20fill%3D%22%23fada76%22/%3E%20%3Cpath%20d%3D%22m199%2026%205%2022m-15-21%206%2023%22/%3E%20%3Cpath%20d%3D%22M177%2045h-64c-39%200-40%2068%205%2068h40c27%200%2030-26%2010-26H64%22%20stroke-width%3D%2239%22/%3E%20%3Cpath%20d%3D%22M177%2045h-64c-39%200-40%2068%205%2068h40c27%200%2030-26%2010-26H64%22%20stroke%3D%22%2355c5ae%22%20stroke-width%3D%2231%22/%3E%20%3Cpath%20d%3D%22M106%2051h69m-68-13h68M83%2083h81m-81%2011h81%22%20stroke-width%3D%226.5%22%20stroke-dasharray%3D%221%2016%22/%3E%20%3Cpath%20d%3D%22M54%2068c14-5%2030-2%2044%207v23c-15%209-33%2013-47%207L30%2094V78z%22%20fill%3D%22%2355c5ae%22/%3E%20%3Cpath%20d%3D%22M31%2086H15l-8-6m8%206-8%206%22%20stroke%3D%22%23c13942%22%20stroke-width%3D%224%22/%3E%20%3Cg%20fill%3D%22%23fef3cb%22%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%2273%22%20r%3D%2210%22/%3E%3Ccircle%20cx%3D%2262%22%20cy%3D%22100%22%20r%3D%2210%22/%3E%3C/g%3E%20%3Cpath%20d%3D%22M59%2070v5m0%2022v5%22%20stroke-width%3D%226%22/%3E%20%3Cpath%20d%3D%22M88%2083h11m-11%2011h11%22%20stroke%3D%22%2355c5ae%22%20stroke-width%3D%227%22/%3E%20%3Cpath%20d%3D%22M43%2082h1m-1%208h1m36-4h2m-3-65v15m-8-7h16m-47%203h15M195%20121h15m-8-7v14m-9-41h14%22/%3E%20%3C/svg%3E%20">
@@ -173,6 +173,11 @@ footer span{font-weight:650}
   .snippets{grid-template-columns:repeat(2,minmax(0,1fr))}
   .snippet pre{color:var(--accent)}
 }
+header a.brand{color:inherit;text-decoration:none}
+header a.brand:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}
+header a.brand .repo-label{display:inline-block;white-space:nowrap;margin-left:4px;padding:2px 0 2px 14px;border-left:1px solid color-mix(in srgb,currentColor 23%,transparent);font:500 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0;opacity:.86}
+header a.brand:hover .repo-label{opacity:1;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:580px){header a.brand .repo-label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;border:none;padding:0}}
 </style>
 </head>
 <body>
@@ -221,7 +226,7 @@ Changed files inspected: 3. Source comparison only. No program or proof was run.
   <a class="skip" href="#detail">Skip to selected change</a>
   <header>
     <div class="wrap top">
-      <div class="brand">
+      <a class="brand" href="https://github.com/MacHatter1/rattle-diff" target="_blank" rel="noopener noreferrer" title="Twinspot on GitHub">
         <svg aria-hidden="true" width="34" height="34" xmlns="http://www.w3.org/2000/svg" viewBox="-11 -48 252 252" fill="none" stroke="#162f30" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
   <rect x="-10" y="-47" width="250" height="250" rx="60" stroke="none" fill="#bde8da"/>
   <path d="M190 52c-11-4-14-17-6-23l9-5q20-5 23 14-2 18-26 14" fill="#fada76"/>
@@ -236,8 +241,7 @@ Changed files inspected: 3. Source comparison only. No program or proof was run.
   <path d="M88 83h11m-11 11h11" stroke="#55c5ae" stroke-width="7"/>
   <path d="M43 82h1m-1 8h1m36-4h2m-3-65v15m-8-7h16m-47 3h15M195 121h15m-8-7v14m-9-41h14"/>
 </svg>
-        Twinspot
-      </div>
+        Twinspot <span class="repo-label">GitHub <span aria-hidden="true">↗</span></span></a>
       <div class="tools">
         <button id="download" type="button">
           <svg width="16" height="16" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>

@@ -2,5 +2,6 @@
 *.gif binary
 *.png binary
 *.jpg binary
+*.webp binary
 *.woff2 binary
 demo.html linguist-generated=true
