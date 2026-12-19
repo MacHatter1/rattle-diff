@@ -2,7 +2,7 @@
 
 The [composite action](../action.yml) reads local Git objects with Python 3.10+ and Git on a Linux runner. It creates an HTML report, a JSON report and a count summary. It needs no token of its own. It adds no comments to the pull request.
 
-After publishing a trusted copy, replace `OWNER/rattle-diff@FULL_REVIEWED_COMMIT_SHA` below with its repository and full commit ID. Use a reviewed version outside the pull request checkout so contributors cannot replace the code doing the scan. The checkout, Python and artifact actions in the example use pinned releases.
+The workflow pins [the published action](https://github.com/MacHatter1/rattle-diff/tree/dddeee343e557e64b11a9eea7e959f5096187835) by its full commit ID. Review that revision before enabling it in your project. Use a reviewed version outside the pull request checkout so contributors cannot replace the code doing the scan. The checkout, Python and artifact actions in the example use pinned releases.
 
 ```yaml
 name: Rattle contract review
@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.14"
       - id: contracts
-        uses: OWNER/rattle-diff@FULL_REVIEWED_COMMIT_SHA
+        uses: MacHatter1/rattle-diff@dddeee343e557e64b11a9eea7e959f5096187835
         with:
           base: ${{ github.event.pull_request.base.sha }}
           head: ${{ github.event.pull_request.head.sha }}
@@ -52,4 +52,4 @@ Outputs are the counts `changes`, `high`, `review`, `note`, `examples` and the a
 
 Use the ordinary `pull_request` event with read-only permissions. Keep the action implementation and runner environment trusted. The scanner imports only its own code and Python's standard library, reads Git blobs directly and skips project compilation. Only fixed labels, validated commit IDs and counts enter the [workflow summary](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands). Reviewed file contents appear in the report artifacts. Choose access and retention appropriate to your code.
 
-The local suite exercises the action entry point against real temporary commits, including a workspace path with spaces and a checkout containing a conflicting Python module. Hosted workflow execution requires a published action.
+The local suite exercises the action entry point against real temporary commits, including a workspace path with spaces and a checkout containing a conflicting Python module. The [hosted integration job](../.github/workflows/check.yml) invokes the pinned action against two temporary Git revisions of the examples and checks the reports.

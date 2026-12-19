@@ -28,3 +28,43 @@ jobs:
           cmp demo.html "$RUNNER_TEMP/demo.html"
       - name: Check browser code
         run: node --check rattle_diff/assets/report.js
+
+  action:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Make two example commits without changing the workspace
+        id: sample
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config --local user.name 'Twinspot example'
+          git config --local user.email 'example@example.invalid'
+          base=$(git commit-tree HEAD:examples/before -m 'Original example')
+          head=$(git commit-tree HEAD:examples/after -p "$base" -m 'Revised example')
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+      - name: Run the published consumer action
+        uses: MacHatter1/rattle-diff@dddeee343e557e64b11a9eea7e959f5096187835
+        id: contracts
+        with:
+          base: ${{ steps.sample.outputs.base }}
+          head: ${{ steps.sample.outputs.head }}
+      - name: Check real action outputs
+        shell: bash
+        env:
+          TOTAL: ${{ steps.contracts.outputs.changes }}
+          HIGH: ${{ steps.contracts.outputs.high }}
+          EXAMPLES: ${{ steps.contracts.outputs.examples }}
+          REPORT_HTML: ${{ steps.contracts.outputs.html }}
+          REPORT_JSON: ${{ steps.contracts.outputs.json }}
+        run: |
+          set -euo pipefail
+          test "$TOTAL" = 6
+          test "$HIGH" = 3
+          test "$EXAMPLES" = 2
+          test -s "$REPORT_HTML"
+          test -s "$REPORT_JSON"

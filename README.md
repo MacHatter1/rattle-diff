@@ -80,3 +80,7 @@ For optional compatibility checks against a local [upstream checkout](https://gi
 When adding syntax, include a small pair of sources, the expected report and a case where the same text in a comment or string must be ignored.
 
 Rattle Diff is an independent community project under the [MIT license](LICENSE). Anthropic publishes Rattle as an unaudited research preview.
+
+---
+
+[Three-step tour](https://machatter1.github.io/rattle-arcade/guide/#diff/1) · [Rattle Field Guide](https://machatter1.github.io/rattle-arcade/guide/) · [Related project · Hognose (Rattle Arcade)](https://github.com/MacHatter1/rattle-arcade)
